@@ -1,0 +1,31 @@
+{
+  "name": "thread-collector",
+  "version": "1.0.0",
+  "description": "Threads(스레드)에 여러 개로 나누어진 글을 한 편의 글로 모아 주는 웹 서비스 + AI 에이전트용 CLI",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "thread-collector": "cli.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/run-tests.js",
+    "test:e2e": "node tests/e2e.js",
+    "test:unit": "node tests/run-tests.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "threads",
+    "thread-collector",
+    "ai-agent",
+    "skill",
+    "scraper"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer": "^23.11.1"
+  }
+}
