@@ -16,7 +16,7 @@ node server.js                       # 사람용 화면 + POST /api/collect (기
 
 1. **JSON으로 받는다.** `--json` 을 붙이면 `{ok, author, pages[], text, pageCount, wordCount, complete, warnings}` 가 나옵니다. 사람용 문구 파싱은 하지 마세요.
 2. **실패를 내용으로 바꾸지 않는다.** 종료 코드 `3`(`blocked`·`not_found`·`timeout`)이면 "가져오지 못했다"고 보고합니다. 기억으로 본문을 채우면 안 됩니다.
-3. **`complete: false` 를 확인한다.** `warnings` 가 있으면 일부 편이 빠진 것이므로 사용자에게 알립니다.
+3. **`complete: false` 를 확인한다.** `warnings` 가 있으면 내용을 사용자에게 알립니다. `complete: true`는 받은 응답에서 알려진 누락이 없다는 뜻이며 전체 스레드의 끝을 확인했다는 보장은 아닙니다. 다른 작성자의 댓글은 누락 증거가 아닙니다.
 4. **한 번만 부른다.** 같은 URL 반복 호출 금지. 결과를 저장해 재사용합니다.
 5. **출처를 남긴다.** 인용 시 `author.handle` 과 `url` 을 함께 표기합니다.
 6. **대량 수집·우회 금지.** Threads 약관과 저작권을 지키고, 공개 글의 개인적 보관·요약 범위에서 씁니다.

@@ -742,7 +742,7 @@ function buildResult({ parsedUrl, page, autoContinue, maxPages, timeZone, source
   }
 
   // 번호가 붙은 스레드인데 이어진 글이 안 잡혔으면 솔직하게 알린다.
-  let complete = true;
+  let complete = !(autoContinue && posts.length > maxPages);
   const hint = detectThreadHint(pages[0]?.text || '');
   if (autoContinue && hint && pages.length < hint.total) {
     complete = false;
@@ -750,9 +750,8 @@ function buildResult({ parsedUrl, page, autoContinue, maxPages, timeZone, source
       `이 글은 ${hint.total}편짜리 스레드로 보이는데 ${pages.length}편만 수집했습니다. (이어진 글은 Threads가 로그인 없이 내려주지 않을 수 있습니다)`
     );
   }
-  if (autoContinue && pages.length === 1 && (page.posts || []).length > 1) {
-    warnings.push('이어진 글을 찾지 못해 첫 글만 담았습니다.');
-  }
+  // Other authors' comments are not evidence of a missing continuation.
+  // complete means no known omission in this response, not verified thread exhaustion.
 
   const text = composeArticle({
     pages,
