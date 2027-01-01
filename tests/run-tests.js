@@ -569,3 +569,18 @@ test('cli --endpoint: 실행 중인 서버의 API를 호출한다', async () => 
     await stopServer(server);
   }
 });
+
+
+test('a reader comment is not evidence of a missing author continuation', async () => {
+  const r = await collect({url:'https://www.threads.com/@daeguru_builder/post/Da1aaa11111', fixture:'thread-single-with-comment.html'});
+  assert.equal(r.pageCount, 1);
+  assert.equal(r.complete, true);
+  assert.deepEqual(r.warnings, []);
+});
+
+test('maxPages truncation is incomplete even without numbered text', async () => {
+  const r = await collect({url:'https://www.threads.com/@daeguru_builder/post/Da1aaa11111', fixture:'thread-unnumbered.html', maxPages:2});
+  assert.equal(r.pageCount, 2);
+  assert.equal(r.complete, false);
+  assert.ok(r.warnings.some(w => w.includes('최대')));
+});
